@@ -57,6 +57,8 @@
     "SIMCONNECT",
     "SIMOBJECT",
     "Simvar",
+    "sixel",
+    "SIXEL",
     "sprintf",
     "STBY",
     "steamapps",

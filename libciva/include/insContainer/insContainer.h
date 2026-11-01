@@ -107,7 +107,7 @@ public:
              << unit1->currentTripleMixPosition.longitude << ";";
       posLog << std::setprecision(8) << unit1->varManager.sim.planeLatitude << "," << std::setprecision(9)
              << unit1->varManager.sim.planeLongitude << ";";
-      if (unit1->dmeUpdating || unit2->dmeUpdating)
+      if ((unit1 && unit1->dmeUpdating) || (unit2 && unit2->dmeUpdating))
         posLog << "1"
                << "\n";
       else

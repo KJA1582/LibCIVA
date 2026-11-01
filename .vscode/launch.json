@@ -40,6 +40,17 @@
       "cwd": "${workspaceFolder}/Examples/civaWin/out/Debug/",
       "environment": [],
       "console": "externalTerminal"
+    },
+    {
+      "name": "Launch civaWin Sixel",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/Examples/civaWin/out/Debug/civaWin.exe",
+      "args": ["--sixel"],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}/Examples/civaWin/out/Debug/",
+      "environment": [],
+      "console": "externalTerminal"
     }
   ]
 }

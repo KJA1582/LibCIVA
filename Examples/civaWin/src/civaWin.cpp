@@ -13,6 +13,7 @@ std::atomic<bool> __exit;
 std::atomic<uint8_t> selectedUnit = 4;
 std::atomic<bool> power = false;
 std::atomic<bool> simPaused = false;
+std::atomic<bool> useSixel = false;
 
 HANDLE simConnect = 0;
 SIMCONNECT_RECV_OPEN openData;
@@ -145,54 +146,58 @@ static void runner() {
     COORD coordinates = {};
     SetConsoleCursorPosition(handle, coordinates);
 
-    winVarManager->dump();
-    std::cout << std::endl;
-    if (simConnect == NULL) {
-      std::cout << "No SimConnect" << std::endl;
+    if (!useSixel) {
+      winVarManager->dump();
+      std::cout << std::endl;
+      if (simConnect == NULL) {
+        std::cout << "No SimConnect" << std::endl;
+      } else {
+        std::cout << "SimConnect " << openData.szApplicationName << " Version " << openData.dwApplicationVersionMajor << "."
+                  << openData.dwApplicationVersionMinor << "." << openData.dwApplicationBuildMajor << "."
+                  << openData.dwApplicationBuildMinor << std::endl
+                  << std::endl;
+      }
+
+      static constexpr int COL_WIDTH = 29;
+
+      if (selectedUnit == 4)
+        std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "All units selected" << std::endl << std::endl;
+      else
+        std::cout << "Selected Unit: " << std::left << std::setfill(' ') << std::setw(14) << static_cast<double>(selectedUnit)
+                  << std::endl
+                  << std::endl;
+
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "Unit Sel  : 1,2,3,4 (All)";
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "Data Entry: Numpad";
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "Mode Knob : Arrow left/right" << std::endl;
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "Data Knob : Arrow up/down";
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "WPT Sel   : Numpad +/-";
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "INSERT    : Numpad enter" << std::endl;
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "TEST      : T";
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "DME LL    : L";
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "DME FREQ  : F" << std::endl;
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "CLEAR     : DEL";
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "WPT CHG   : W";
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "HOLD      : H" << std::endl;
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "AUTO/MAN  : A";
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "REMOTE    : R";
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "INST ALIGN: I" << std::endl;
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "AC POWER  : P";
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "SB Import : U" << std::endl;
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "SAVE STATE: S";
+      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "LOAD STATE: X" << std::endl;
+
+      // Pure AP Demo
+      std::cout << std::endl;
+      std::cout << "AP LNAV   : G (" << std::left << std::setfill(' ') << std::setw(14)
+                << (lateralAutopilot->isEnabled() ? "ENABLED)" : "DISABLED)");
+      std::cout << "AP ALT HLD: V (" << std::left << std::setfill(' ') << std::setw(14)
+                << (verticalAutopilot->isEnabled() ? "ENABLED)" : "DISABLED)") << std::endl;
+
+      std::cout << std::endl << "dT was " << delta.count() * 1e-6 << "ms" << std::endl;
     } else {
-      std::cout << "SimConnect " << openData.szApplicationName << " Version " << openData.dwApplicationVersionMajor << "."
-                << openData.dwApplicationVersionMinor << "." << openData.dwApplicationBuildMajor << "."
-                << openData.dwApplicationBuildMinor << std::endl
-                << std::endl;
+      sixel::draw(winVarManager->unit[0], delta.count() * 1e-9 * winVarManager->simRate);
     }
-
-    static constexpr int COL_WIDTH = 29;
-
-    if (selectedUnit == 4)
-      std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "All units selected" << std::endl << std::endl;
-    else
-      std::cout << "Selected Unit: " << std::left << std::setfill(' ') << std::setw(14) << static_cast<double>(selectedUnit)
-                << std::endl
-                << std::endl;
-
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "Unit Sel  : 1,2,3,4 (All)";
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "Data Entry: Numpad";
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "Mode Knob : Arrow left/right" << std::endl;
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "Data Knob : Arrow up/down";
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "WPT Sel   : Numpad +/-";
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "INSERT    : Numpad enter" << std::endl;
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "TEST      : T";
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "DME LL    : L";
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "DME FREQ  : F" << std::endl;
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "CLEAR     : DEL";
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "WPT CHG   : W";
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "HOLD      : H" << std::endl;
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "AUTO/MAN  : A";
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "REMOTE    : R";
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "INST ALIGN: I" << std::endl;
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "AC POWER  : P";
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "SB Import : U" << std::endl;
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "SAVE STATE: S";
-    std::cout << std::left << std::setfill(' ') << std::setw(COL_WIDTH) << "LOAD STATE: X" << std::endl;
-
-    // Pure AP Demo
-    std::cout << std::endl;
-    std::cout << "AP LNAV   : G (" << std::left << std::setfill(' ') << std::setw(14)
-              << (lateralAutopilot->isEnabled() ? "ENABLED)" : "DISABLED)");
-    std::cout << "AP ALT HLD: V (" << std::left << std::setfill(' ') << std::setw(14)
-              << (verticalAutopilot->isEnabled() ? "ENABLED)" : "DISABLED)") << std::endl;
-
-    std::cout << std::endl << "dT was " << delta.count() * 1e-6 << "ms" << std::endl;
   }
 }
 
@@ -260,16 +265,32 @@ static void importSimBrief(std::shared_ptr<libciva::INS> unit1, std::shared_ptr<
   if (unit3) unit3->remoteInsertWPT(wpt);
 }
 
-int main() {
+int main(int argc, char **argv) {
   libciva::Logger::GetInstance() << libciva::Logger::GetInstance().time() << "civaWin -- civaWIN Example booting"
                                  << "\n";
+
+  for (int i = 1; i < argc; i++) {
+    if (std::string(argv[i]) == "--sixel") {
+      useSixel = true;
+
+      libciva::Logger::GetInstance() << libciva::Logger::GetInstance().time() << "civaWin -- Sixel enabled"
+                                     << "\n";
+    }
+  }
+
+  if (useSixel) sixel::init();
 
   setupSimConnect();
 
   winVarManager = std::make_unique<WinVarManager>();
 
-  ins = std::make_unique<libciva::INSContainer>(*winVarManager, libciva::UNIT_COUNT::THREE, libciva::UNIT_HAS_DME::BOTH, "", true,
-                                                false);
+  if (useSixel) {
+    ins = std::make_unique<libciva::INSContainer>(*winVarManager, libciva::UNIT_COUNT::ONE, libciva::UNIT_HAS_DME::ONE, "",
+                                                  true, false);
+  } else {
+    ins = std::make_unique<libciva::INSContainer>(*winVarManager, libciva::UNIT_COUNT::THREE, libciva::UNIT_HAS_DME::BOTH, "",
+                                                  true, false);
+  }
 
   // Pure AP Demo
   lateralAutopilot = std::make_unique<LateralAutopilot>();
@@ -500,6 +521,8 @@ int main() {
   }
 
   INSThread.join();
+
+  if (useSixel) sixel::shutdown();
 
   return 0;
 }

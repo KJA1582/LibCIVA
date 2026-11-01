@@ -498,9 +498,9 @@ Single bit fields are boolean and should illuminate/show respective symbol.
 
 ```
 if 0 <= x <= 9: 48 + c // ASCII symbol, shifted by 48
-if x == 10: 'R' // ASCII R
-if x == 11: 'L' // ASCII L
-if x == 12: ' ' // blank space
+if x == 10: 'L' // ASCII R
+if x == 11: 'R' // ASCII L
+if x == 15: ' ' // blank space
 ```
 
 #### Notes on the type
@@ -529,9 +529,9 @@ Single bit fields are boolean and should illuminate/show respective symbol.
 
 ```
 if 0 <= x <= 9: 48 + c // ASCII symbol, shifted by 48
-if x == 10: 'R' // ASCII R
-if x == 11: 'L' // ASCII L
-if x == 12: ' ' // blank space
+if x == 10: 'L' // ASCII R
+if x == 11: 'R' // ASCII L
+if x == 15: ' ' // blank space
 ```
 
 #### Notes on the type
