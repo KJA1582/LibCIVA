@@ -141,12 +141,12 @@ static void runner() {
       }
     }
 
-    HANDLE handle;
-    handle = GetStdHandle(STD_OUTPUT_HANDLE);
-    COORD coordinates = {};
-    SetConsoleCursorPosition(handle, coordinates);
-
     if (!useSixel) {
+      HANDLE handle;
+      handle = GetStdHandle(STD_OUTPUT_HANDLE);
+      COORD coordinates = {};
+      SetConsoleCursorPosition(handle, coordinates);
+
       winVarManager->dump();
       std::cout << std::endl;
       if (simConnect == NULL) {
@@ -285,8 +285,8 @@ int main(int argc, char **argv) {
   winVarManager = std::make_unique<WinVarManager>();
 
   if (useSixel) {
-    ins = std::make_unique<libciva::INSContainer>(*winVarManager, libciva::UNIT_COUNT::ONE, libciva::UNIT_HAS_DME::ONE, "",
-                                                  true, false);
+    ins = std::make_unique<libciva::INSContainer>(*winVarManager, libciva::UNIT_COUNT::ONE, libciva::UNIT_HAS_DME::ONE, "", true,
+                                                  false);
   } else {
     ins = std::make_unique<libciva::INSContainer>(*winVarManager, libciva::UNIT_COUNT::THREE, libciva::UNIT_HAS_DME::BOTH, "",
                                                   true, false);

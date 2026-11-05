@@ -65,6 +65,8 @@ enum EVENT_DEFINITIONS : SIMCONNECT_CLIENT_EVENT_ID {
   EVENT_DEFINITIONS_ELEVATOR_SET,
 };
 
+#pragma pack(push)
+#pragma pack(1)
 struct DATA {
   double airspeedTrue;
   double groundVelocity;
@@ -85,5 +87,6 @@ struct DATA {
   double pitchRateBodyX;
   double planePitchDegrees;
 };
+#pragma pack(pop)
 
 #endif
