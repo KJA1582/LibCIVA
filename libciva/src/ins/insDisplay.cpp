@@ -421,6 +421,9 @@ void INS::updateDisplay(const double dTime) noexcept {
       break;
     }
     case DATA_SELECTOR::DSRTKSTS: {
+      if (insertMode == INSERT_MODE::PERFORMANCE_INDEX)
+        break;
+
       display.characters.LEFT_DEC_1 = display.characters.LEFT_DEC_2 = display.characters.LEFT_DEG_1 =
           display.characters.LEFT_DEG_2 = display.characters.RIGHT_DEC_2 = display.characters.RIGHT_DEG_1 =
               display.characters.RIGHT_DEG_2 = display.characters.N = display.characters.S = display.characters.E =

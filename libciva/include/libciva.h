@@ -20,7 +20,7 @@
 #define WORK_DIR "\\work"
 #endif
 
-#define LIBCIVA_VERSION 111
+#define LIBCIVA_VERSION 112
 
 #include "ins/ins.h"
 #include "insContainer/insContainer.h"

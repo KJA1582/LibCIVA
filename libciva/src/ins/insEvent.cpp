@@ -13,7 +13,7 @@ static void readLat(DISPLAY &display, const uint8_t value) noexcept {
 }
 
 static void readLon(DISPLAY &display, const uint8_t value) noexcept {
-  display.characters.RIGHT_1 = display.characters.RIGHT_2;
+  display.characters.RIGHT_1 = display.characters.RIGHT_2 & 0x1 ? 1 : 0;
   display.characters.RIGHT_2 = display.characters.RIGHT_3;
   display.characters.RIGHT_3 = display.characters.RIGHT_4;
   display.characters.RIGHT_4 = display.characters.RIGHT_5;
@@ -314,6 +314,8 @@ void INS::handleNumeric(const uint8_t value) noexcept {
       indicators.indicator.INSERT = true;
       insertMode = INSERT_MODE::PERFORMANCE_INDEX;
 
+      display.characters.RIGHT_1 = display.characters.RIGHT_2 = display.characters.RIGHT_3 = display.characters.RIGHT_4 =
+          display.characters.RIGHT_5 = 0;
       display.characters.RIGHT_6 = value;
 
       break;
