@@ -418,14 +418,17 @@ void INS::remoteInsertDME(const DME (&dme)[9]) noexcept {
   }
 }
 
-void INS::remoteInsertWPT(const POSITION (&wpt)[9]) noexcept {
+void INS::remoteInsertWPT(const POSITION (&wpt)[7]) noexcept {
   if (!remoteActive || !hasADEU) return;
 
-  for (size_t i = 1; i < 10; i++) {
-    if (i == currentLegEnd || i == currentLegStart) continue;
+  size_t index = currentLegEnd;
+  for (size_t i = 0; i < 7; i++) {
+    index++;
+    if (index > 9) index = 1;
+    if (index == currentLegStart) return;
 
-    if (wpt[i - 1].isValid()) {
-      memcpy(&waypoints[i], &wpt[i - 1], sizeof(POSITION));
+    if (wpt[i].isValid()) {
+      memcpy(&waypoints[index], &wpt[i], sizeof(POSITION));
     }
   }
 }

@@ -184,9 +184,11 @@ void INS::updateDisplay(const double dTime) noexcept {
   const POSITION pos = currentNavPosition(dTime);
 
   if (inTestMode) {
-    uint64_t d;
-    d = 0xFF88888888F88888;
-    display = *(reinterpret_cast<DISPLAY *>(&d));
+    display.characters.LEFT_1 = display.characters.LEFT_2 = display.characters.LEFT_3 = display.characters.LEFT_4 =
+        display.characters.LEFT_5 = display.characters.RIGHT_1 = display.characters.RIGHT_2 = display.characters.RIGHT_3 =
+            display.characters.RIGHT_4 = display.characters.RIGHT_5 = display.characters.RIGHT_6 = display.characters.FROM =
+                display.characters.TO = 8;
+    display.characters.N = display.characters.E = display.characters.S = display.characters.W = true;
     uint64_t i;
     i = 0x00000000000019FF;
     indicators = *(reinterpret_cast<INDICATORS *>(&i));
@@ -421,19 +423,18 @@ void INS::updateDisplay(const double dTime) noexcept {
       break;
     }
     case DATA_SELECTOR::DSRTKSTS: {
-      if (insertMode == INSERT_MODE::PERFORMANCE_INDEX)
-        break;
+      if (insertMode == INSERT_MODE::PERFORMANCE_INDEX) break;
 
       display.characters.LEFT_DEC_1 = display.characters.LEFT_DEC_2 = display.characters.LEFT_DEG_1 =
           display.characters.LEFT_DEG_2 = display.characters.RIGHT_DEC_2 = display.characters.RIGHT_DEG_1 =
               display.characters.RIGHT_DEG_2 = display.characters.N = display.characters.S = display.characters.E =
                   display.characters.W = false;
       display.characters.LEFT_3 = display.characters.RIGHT_4 = DISPLAY_CHAR_BLANK;
+      display.characters.LEFT_DEG_2 = true;
 
       if (pos.isValid()) {
         display.characters.LEFT_1 = DISPLAY_CHAR_BLANK;
         display.characters.LEFT_2 = DISPLAY_CHAR_BLANK;
-        display.characters.LEFT_DEG_2 = true;
 
         uint16_t crs = 0;
 

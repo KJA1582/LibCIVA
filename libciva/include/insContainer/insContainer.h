@@ -124,7 +124,7 @@ public:
     callback(unit1, unit2, unit3);
   }
 
-  inline void remoteInsert(const POSITION (&wpts)[9], const DME (&dmes)[9]) const noexcept {
+  inline void remoteInsert(const POSITION (&wpts)[7], const DME (&dmes)[9]) const noexcept {
     if (unit1) {
       unit1->remoteInsertWPT(wpts);
       unit1->remoteInsertDME(dmes);

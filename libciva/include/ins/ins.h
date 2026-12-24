@@ -352,8 +352,8 @@ public:
 
   // Only unused waypoints are updated, if leg is 3-6, then 7,8,9,1,2 are updated
   // If leg is 0-3, 4,5,6,7,8,9 are updated
-  // At most 9 waypoints will be imported (1,2,3,4,5,6,7,8,9), but only if 0-0 is active leg
-  void remoteInsertWPT(const POSITION (&wpt)[9]) noexcept;
+  // At most 7 waypoints will be imported, starting at +1 off of the TO field
+  void remoteInsertWPT(const POSITION (&wpt)[7]) noexcept;
 
 #pragma endregion
 
